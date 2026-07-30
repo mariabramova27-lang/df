@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Умницы и умники: Лидеры России и мира</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #f8f4f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .game-wrapper {
+            max-width: 880px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 48px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.10);
+            padding: 30px 30px 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        /* ---- РЕКЛАМНЫЙ ФОН (полупрозрачные вставки) ---- */
+        .ad-bg-text {
+            position: absolute;
+            font-family: 'Comfortaa', cursive;
+            font-weight: 700;
+            font-size: 11px;
+            color: rgba(108, 92, 231, 0.12);
+            pointer-events: none;
+            z-index: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.5;
+            text-align: center;
+            user-select: none;
+            white-space: pre-line;
+        }
+
+        .ad-bg-text.top-left {
+            top: 18px;
+            left: 18px;
+            text-align: left;
+            color: rgba(44, 62, 80, 0.10);
+        }
+        .ad-bg-text.top-right {
+            top: 18px;
+            right: 18px;
+            text-align: right;
+            color: rgba(108, 92, 231, 0.12);
+        }
+        .ad-bg-text.bottom-left {
+            bottom: 18px;
+            left: 18px;
+            text-align: left;
+            color: rgba(0, 184, 148, 0.12);
+        }
+        .ad-bg-text.bottom-right {
+            bottom: 18px;
+            right: 18px;
+            text-align: right;
+            color: rgba(253, 121, 168, 0.12);
+        }
+
+        /* ---- ОСНОВНОЙ КОНТЕНТ (поверх фона) ---- */
+        .game-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 32px;
+            text-align: center;
+            background: linear-gradient(135deg, #6c5ce7, #fd79a8, #00b894);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .subhead {
+            text-align: center;
+            font-size: 18px;
+            color: #636e72;
+            margin-bottom: 24px;
+        }
+
+        /* --- выбор дорожки --- */
+        .track-selection {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0 30px;
+        }
+
+        .track-card {
+            background: #f8f9fa;
+            border-radius: 28px;
+            padding: 20px 24px;
+            width: 180px;
+            text-align: center;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        .track-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+        }
+
+        .track-card.green {
+            border-color: #00b894;
+            background: #e6f9f3;
+        }
+        .track-card.green:hover { background: #caf3e8; }
+
+        .track-card.yellow {
+            border-color: #fdcb6e;
+            background: #fff8e1;
+        }
+        .track-card.yellow:hover { background: #ffefc0; }
+
+        .track-card.red {
+            border-color: #e17055;
+            background: #fde8e3;
+        }
+        .track-card.red:hover { background: #fcd4cc; }
+
+        .track-card .emoji-big {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .track-card .track-name {
+            font-family: 'Comfortaa', cursive;
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        .track-card .track-desc {
+            font-size: 14px;
+            color: #636e72;
+        }
+        .track-card .track-points {
+            display: inline-block;
+            background: #2d3436;
+            color: white;
+            padding: 2px 16px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .track-card.selected {
+            border-width: 4px;
+            transform: scale(1.02);
+        }
+
+        /* --- игра (вопросы) --- */
+        .game-screen {
+            display: none;
+        }
+        .game-screen.active {
+            display: block;
+            animation: fadeSlide 0.4s ease;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-wrap {
+            background: #f1f2f6;
+            height: 10px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #6c5ce7, #fd79a8, #00b894);
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .question-number {
+            color: #6c5ce7;
+        }
+        .question-points {
+            background: #f1f2f6;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+
+        .question-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 24px;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+            .track-card {
+                width: 140px;
+                padding: 16px;
+            }
+        }
+
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 16px;
+            padding: 16px 18px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3436;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #f0edff;
+            border-color: #6c5ce7;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.12);
+        }
+
+        .option-btn .opt-letter {
+            font-weight: 700;
+            color: #6c5ce7;
+            width: 28px;
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct {
+            background: #d4edda;
+            border-color: #00b894;
+            color: #155724;
+        }
+        .option-btn.wrong {
+            background: #f8d7da;
+            border-color: #e17055;
+            color: #721c24;
+        }
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .feedback {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-weight: 600;
+            display: none;
+        }
+        .feedback.show {
+            display: block;
+        }
+        .feedback.success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 6px solid #00b894;
+        }
+        .feedback.fail {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 6px solid #e17055;
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(108, 92, 231, 0.25);
+        }
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(108, 92, 231, 0.35);
+        }
+        .btn-primary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #2d3436;
+        }
+        .btn-secondary:hover {
+            background: #dde1e6;
+        }
+
+        .btn-hint {
+            background: #ffeaa7;
+            color: #2d3436;
+        }
+        .btn-hint:hover:not(:disabled) {
+            background: #fdcb6e;
+        }
+        .btn-hint:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* --- результат --- */
+        .result-screen {
+            display: none;
+            text-align: center;
+            animation: fadeSlide 0.6s ease;
+        }
+        .result-screen.show {
+            display: block;
+        }
+
+        .result-emoji {
+            font-size: 72px;
+            margin-bottom: 10px;
+        }
+        .result-title {
+            font-family: 'Comfortaa', cursive;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        .result-score {
+            font-size: 24px;
+            font-weight: 700;
+            color: #6c5ce7;
+        }
+        .result-details {
+            margin: 16px 0;
+            font-size: 18px;
+            color: #636e72;
+        }
+        .result-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .btn-restart {
+            background: #00b894;
+            color: white;
+            box-shadow: 0 8px 24px rgba(0, 184, 148, 0.25);
+        }
+        .btn-restart:hover {
+            transform: translateY(-3px);
+        }
+
+        /* хелперы */
+        .hidden {
+            display: none !important;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        /* ---- РЕКЛАМНЫЙ ФУТЕР (ссылки) ---- */
+        .ad-footer {
+            margin-top: 28px;
+            padding: 12px 20px 6px;
+            border-top: 2px dashed #e9ecef;
+            text-align: center;
+            font-size: 14px;
+            color: #636e72;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ad-footer a {
+            color: #6c5ce7;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ad-footer a:hover {
+            color: #fd79a8;
+            text-decoration: underline;
+        }
+
+        .ad-footer .divider {
+            color: #dfe6e9;
+            font-weight: 300;
+        }
+
+        /* адаптация */
+        @media (max-width: 480px) {
+            .game-wrapper {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 26px;
+            }
+            .question-text {
+                font-size: 19px;
+            }
+            .option-btn {
+                padding: 14px 16px;
+                font-size: 15px;
+            }
+            .track-card {
+                width: 130px;
+                padding: 14px;
+            }
+            .track-card .emoji-big {
+                font-size: 36px;
+            }
+            .ad-bg-text {
+                display: none; /* на мобилках убираем фоновый текст, чтобы не мешал */
+            }
+            .ad-footer {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-wrapper">
+
+    <!-- ===== ФОНОВЫЕ РЕКЛАМНЫЕ ВСТАВКИ (полупрозрачные, не мешают) ===== -->
+    <div class="ad-bg-text top-left">
+        📚 ОГЭ • ЕГЭ • ОЛИМПИАДЫ<br>1–4 классы
+    </div>
+    <div class="ad-bg-text top-right">
+        ✨ МЯГКАЯ МАТЕМАТИКА ✨<br>Умным быть круто!
+    </div>
+    <div class="ad-bg-text bottom-left">
+        👩‍🏫 МАРИЯ АБРАМОВА<br>@smartskillsmaria
+    </div>
+    <div class="ad-bg-text bottom-right">
+        💬 VK.COM/SMARTSKILLSMARIA<br>ПОДПИСЫВАЙСЯ!
+    </div>
+
+    <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+    <div class="game-content">
+
+        <h1>🧮 Умницы и умники</h1>
+        <p class="subhead">Лидеры России и мира • Выбери свою дорожку!</p>
+
+        <!-- ========== ЭКРАН ВЫБОРА ДОРОЖКИ ========== -->
+        <div id="trackSelection">
+            <div class="track-selection">
+                <div class="track-card green" data-track="green">
+                    <span class="emoji-big">🟢</span>
+                    <div class="track-name">Зелёная</div>
+                    <div class="track-desc">Лёгкие вопросы</div>
+                    <div class="track-points">1–2 балла</div>
+                </div>
+                <div class="track-card yellow" data-track="yellow">
+                    <span class="emoji-big">🟡</span>
+                    <div class="track-name">Жёлтая</div>
+                    <div class="track-desc">Средние вопросы</div>
+                    <div class="track-points">3–4 балла</div>
+                </div>
+                <div class="track-card red" data-track="red">
+                    <span class="emoji-big">🔴</span>
+                    <div class="track-name">Красная</div>
+                    <div class="track-desc">Сложные вопросы</div>
+                    <div class="track-points">5–6 баллов</div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 8px;">
+                <button class="btn btn-primary" id="startGameBtn" disabled>🚀 Начать игру</button>
+                <p style="font-size:14px; color:#999; margin-top:8px;">Выбери дорожку, чтобы начать</p>
+            </div>
+        </div>
+
+        <!-- ========== ЭКРАН ИГРЫ ========== -->
+        <div id="gameScreen" class="game-screen">
+            <div class="progress-wrap">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="question-header">
+                <span class="question-number" id="questionNumber">Вопрос 1 / 6</span>
+                <span class="question-points" id="questionPoints">+2 балла</span>
+            </div>
+            <div class="question-text" id="questionText">Загрузка вопроса...</div>
+            <div class="options" id="optionsContainer"></div>
+            <div class="feedback" id="feedback"></div>
+            <div class="game-controls">
+                <button class="btn btn-hint" id="hintBtn">💡 Подсказка</button>
+                <div>
+                    <span style="font-weight:600; margin-right:12px;">Монетки: <span id="scoreDisplay">0</span></span>
+                    <button class="btn btn-primary" id="nextBtn" disabled>Далее →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== ЭКРАН РЕЗУЛЬТАТА ========== -->
+        <div id="resultScreen" class="result-screen">
+            <div class="result-emoji" id="resultEmoji">🏆</div>
+            <div class="result-title" id="resultTitle">Отлично!</div>
+            <div class="result-score" id="resultScore">0 монеток</div>
+            <div class="hero-badge" id="resultBadge" style="background:#6c5ce7;">Твой стиль</div>
+            <div class="result-details" id="resultDetails">Ты настоящий лидер!</div>
+            <div class="result-actions">
+                <button class="btn btn-restart" id="restartBtn">🔄 Играть снова</button>
+            </div>
+        </div>
+
+        <!-- ===== НЕНАВЯЗЧИВЫЙ РЕКЛАМНЫЙ ФУТЕР ===== -->
+        <div class="ad-footer">
+            <span>🎯 Готовим к ОГЭ, ЕГЭ и олимпиадам (1–4 кл) в <strong>«Мягкой математике»</strong></span>
+            <span class="divider">|</span>
+            <a href="https://vk.com/smartskillsmaria" target="_blank" rel="noopener noreferrer">
+                📲 Подписывайся в VK
+            </a>
+            <span class="divider">|</span>
+            <a href="https://vk.com/im/convo/-229273902?entrypoint=community_page&tab=all" target="_blank" rel="noopener noreferrer">
+                💬 Написать Марии Абрамовой
+            </a>
+        </div>
+
+    </div><!-- /game-content -->
+</div><!-- /game-wrapper -->
+
+<script>
+    (function() {
+        // ============================================================
+        //  БАЗА ВОПРОСОВ (по дорожкам)
+        // ============================================================
+        const QUESTIONS_BY_TRACK = {
+            green: [
+                {
+                    question: 'Этот царь построил Санкт-Петербург и создал первый русский флот. Его называли Великим. Кто это?',
+                    options: ['Пётр I', 'Иван Грозный', 'Александр II', 'Николай II'],
+                    correct: 0,
+                    points: 1,
+                    style: '🦁 Пионер'
+                },
+                {
+                    question: 'Этот поэт написал «Сказку о рыбаке и рыбке» и «Руслана и Людмилу». Его называют солнцем русской поэзии. Кто это?',
+                    options: ['Александр Пушкин', 'Михаил Лермонтов', 'Лев Толстой', 'Фёдор Достоевский'],
+                    correct: 0,
+                    points: 1,
+                    style: '🐬 Наставник'
+                },
+                {
+                    question: 'Этот человек первым полетел в космос и сказал «Поехали!». Кто это?',
+                    options: ['Юрий Гагарин', 'Алексей Леонов', 'Герман Титов', 'Валентина Терешкова'],
+                    correct: 0,
+                    points: 1,
+                    style: '🦁 Пионер'
+                },
+                {
+                    question: 'Этот император отменил крепостное право в 1861 году. Кто это?',
+                    options: ['Александр II', 'Николай I', 'Александр I', 'Пётр I'],
+                    correct: 0,
+                    points: 1,
+                    style: '🦊 Дипломат'
+                },
+                {
+                    question: 'Этот князь победил шведов на Неве и немцев на Чудском озере. Кто это?',
+                    options: ['Александр Невский', 'Дмитрий Донской', 'Иван Калита', 'Владимир Мономах'],
+                    correct: 0,
+                    points: 2,
+                    style: '🦊 Дипломат / 🦅 Стратег'
+                },
+                {
+                    question: 'Кто открыл Америку в 1492 году?',
+                    options: ['Христофор Колумб', 'Фернан Магеллан', 'Васко да Гама', 'Джеймс Кук'],
+                    correct: 0,
+                    points: 2,
+                    style: '🦁 Пионер'
+                }
+            ],
+            yellow: [
+                {
+                    question: 'Этот учёный создал Периодическую таблицу химических элементов. К какому стилю лидерства он относится?',
+                    options: ['Пионер (новатор)', 'Наставник (учитель)', 'Дипломат (миротворец)', 'Стратег (организатор)'],
+                    correct: 0,
+                    points: 3,
+                    style: '🦁 Пионер'
+                },
+                {
+                    question: 'Этот полководец не проиграл ни одного сражения и написал книгу «Наука побеждать». Назовите его и стиль.',
+                    options: ['Суворов — Стратег', 'Кутузов — Стратег', 'Жуков — Пионер', 'Невский — Дипломат'],
+                    correct: 0,
+                    points: 3,
+                    style: '🦅 Стратег'
+                },
+                {
+                    question: 'Этот индийский лидер боролся за свободу без оружия, используя ненасилие. Кто это и какой у него стиль?',
+                    options: ['Махатма Ганди — Наставник', 'Неру — Наставник', 'Будда — Наставник', 'Мандела — Дипломат'],
+                    correct: 0,
+                    points: 4,
+                    style: '🐬 Наставник'
+                },
+                {
+                    question: 'Этот президент США объединил страну во время Гражданской войны и отменил рабство. Его стиль?',
+                    options: ['Дипломат и Стратег', 'Пионер и Стратег', 'Наставник и Дипломат', 'Только Пионер'],
+                    correct: 0,
+                    points: 4,
+                    style: '🦊 Дипломат + 🦅 Стратег'
+                },
+                {
+                    question: 'Кто основал Московский университет и был первым русским академиком? К какому стилю он относится?',
+                    options: ['Ломоносов — Наставник и Пионер', 'Менделеев — Пионер', 'Пушкин — Наставник', 'Толстой — Наставник'],
+                    correct: 0,
+                    points: 3,
+                    style: '🐬 Наставник + 🦁 Пионер'
+                },
+                {
+                    question: 'Этот английский драматург написал «Гамлета» и «Ромео и Джульетту». Его стиль?',
+                    options: ['Пионер (новатор драматургии)', 'Наставник', 'Дипломат', 'Стратег'],
+                    correct: 0,
+                    points: 4,
+                    style: '🦁 Пионер'
+                }
+            ],
+            red: [
+                {
+                    question: 'Этот российский император провёл масштабные реформы, включая отмену крепостного права, но был убит террористами. Назовите его имя и два стиля.',
+                    options: ['Александр II — Дипломат + Стратег', 'Николай I — Администратор', 'Пётр I — Пионер + Стратег', 'Александр I — Дипломат'],
+                    correct: 0,
+                    points: 5,
+                    style: '🦊 Дипломат + 🦅 Стратег'
+                },
+                {
+                    question: 'Этот немецкий политик объединил Германию дипломатией, а не только войнами. Его стиль?',
+                    options: ['Дипломат', 'Стратег', 'Пионер', 'Наставник'],
+                    correct: 0,
+                    points: 5,
+                    style: '🦊 Дипломат'
+                },
+                {
+                    question: 'Этот французский полководец стал императором и создал новый свод законов. Назовите его и основной стиль.',
+                    options: ['Наполеон — Пионер + Стратег', 'Цезарь — Пионер', 'Суворов — Стратег', 'Бисмарк — Дипломат'],
+                    correct: 0,
+                    points: 6,
+                    style: '🦁 Пионер + 🦅 Стратег'
+                },
+                {
+                    question: 'Этот русский князь сумел договориться с Золотой Ордой, чтобы спасти Русь, и одновременно защитил её от западных врагов. Назовите его и два стиля.',
+                    options: ['Александр Невский — Дипломат + Стратег', 'Дмитрий Донской — Стратег', 'Иван Калита — Дипломат', 'Владимир Мономах — Стратег'],
+                    correct: 0,
+                    points: 6,
+                    style: '🦊 Дипломат + 🦅 Стратег'
+                },
+                {
+                    question: 'Этот лидер ЮАР провёл 27 лет в тюрьме, а затем объединил нацию через диалог. Назовите его и его стиль по Долиной.',
+                    options: ['Нельсон Мандела — Наставник + Дипломат', 'Махатма Ганди — Наставник', 'Мартин Лютер Кинг — Наставник', 'Далай-лама — Наставник'],
+                    correct: 0,
+                    points: 6,
+                    style: '🐬 Наставник + 🦊 Дипломат'
+                },
+                {
+                    question: 'Кто из российских лидеров является ярким примером Пионера и одновременно Стратега? (Выберите верную пару)',
+                    options: ['Пётр I / Сергей Королёв', 'Иван Грозный / Ленин', 'Екатерина II / Сталин', 'Александр II / Путин'],
+                    correct: 0,
+                    points: 6,
+                    style: '🦁 Пионер + 🦅 Стратег'
+                }
+            ]
+        };
+
+        // ============================================================
+        //  СОСТОЯНИЕ ИГРЫ
+        // ============================================================
+        let currentTrack = null;
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let totalQuestions = 0;
+        let hintsUsed = 0;
+        let canUseHint = true;
+        let answered = false;
+
+        const trackSelection = document.getElementById('trackSelection');
+        const gameScreen = document.getElementById('gameScreen');
+        const resultScreen = document.getElementById('resultScreen');
+
+        const startBtn = document.getElementById('startGameBtn');
+        const progressBar = document.getElementById('progressBar');
+        const questionNumber = document.getElementById('questionNumber');
+        const questionPoints = document.getElementById('questionPoints');
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const feedback = document.getElementById('feedback');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const nextBtn = document.getElementById('nextBtn');
+        const hintBtn = document.getElementById('hintBtn');
+
+        const resultEmoji = document.getElementById('resultEmoji');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultScore = document.getElementById('resultScore');
+        const resultBadge = document.getElementById('resultBadge');
+        const resultDetails = document.getElementById('resultDetails');
+        const restartBtn = document.getElementById('restartBtn');
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // ---- выбор дорожки ----
+        const trackCards = document.querySelectorAll('.track-card');
+        let selectedTrack = null;
+
+        trackCards.forEach(card => {
+            card.addEventListener('click', function() {
+                trackCards.forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedTrack = this.dataset.track;
+                startBtn.disabled = false;
+            });
+        });
+
+        startBtn.addEventListener('click', function() {
+            if (!selectedTrack) return;
+            currentTrack = selectedTrack;
+            const raw = QUESTIONS_BY_TRACK[currentTrack];
+            questions = shuffleArray([...raw]);
+            totalQuestions = questions.length;
+            currentQuestionIndex = 0;
+            score = 0;
+            hintsUsed = 0;
+            canUseHint = true;
+            answered = false;
+            updateScore();
+
+            trackSelection.style.display = 'none';
+            gameScreen.classList.add('active');
+            resultScreen.classList.remove('show');
+
+            renderQuestion();
+        });
+
+        // ---- отрисовка вопроса ----
+        function renderQuestion() {
+            const q = questions[currentQuestionIndex];
+            if (!q) return;
+
+            const progress = ((currentQuestionIndex) / totalQuestions) * 100;
+            progressBar.style.width = progress + '%';
+
+            questionNumber.textContent = `Вопрос ${currentQuestionIndex+1} / ${totalQuestions}`;
+            questionPoints.textContent = `+${q.points} балла`;
+            questionText.textContent = q.question;
+
+            optionsContainer.innerHTML = '';
+            feedback.className = 'feedback';
+            feedback.textContent = '';
+            answered = false;
+            canUseHint = true;
+            hintBtn.disabled = false;
+            nextBtn.disabled = true;
+
+            const letters = ['А', 'Б', 'В', 'Г'];
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `<span class="opt-letter">${letters[idx]}.</span> ${opt}`;
+                btn.dataset.index = idx;
+                btn.addEventListener('click', () => handleOptionClick(idx));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // ---- обработка ответа ----
+        function handleOptionClick(index) {
+            if (answered) return;
+            const q = questions[currentQuestionIndex];
+            const isCorrect = (index === q.correct);
+            const btns = optionsContainer.querySelectorAll('.option-btn');
+            btns.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === q.correct) btn.classList.add('correct');
+                if (i === index && !isCorrect) btn.classList.add('wrong');
+            });
+
+            let feedbackText = '';
+            if (isCorrect) {
+                score += q.points;
+                feedbackText = `✅ Верно! +${q.points} монетки. Стиль: ${q.style}`;
+                feedback.className = 'feedback show success';
+            } else {
+                feedbackText = `❌ Неверно. Правильный ответ: «${q.options[q.correct]}». Стиль: ${q.style}`;
+                feedback.className = 'feedback show fail';
+            }
+            feedback.textContent = feedbackText;
+            updateScore();
+
+            answered = true;
+            canUseHint = false;
+            hintBtn.disabled = true;
+
+            if (currentQuestionIndex === totalQuestions - 1) {
+                nextBtn.textContent = '🏁 Завершить';
+            } else {
+                nextBtn.textContent = 'Далее →';
+            }
+            nextBtn.disabled = false;
+        }
+
+        // ---- подсказка ----
+        hintBtn.addEventListener('click', function() {
+            if (!canUseHint || answered) return;
+            const q = questions[currentQuestionIndex];
+            const btns = optionsContainer.querySelectorAll('.option-btn');
+            const wrongIndices = [];
+            btns.forEach((btn, idx) => {
+                if (idx !== q.correct) wrongIndices.push(idx);
+            });
+            const shuffledWrong = shuffleArray([...wrongIndices]);
+            const toRemove = shuffledWrong.slice(0, 2);
+            toRemove.forEach(idx => {
+                btns[idx].style.opacity = '0.3';
+                btns[idx].style.pointerEvents = 'none';
+                btns[idx].innerHTML += ' ❌';
+            });
+            hintsUsed++;
+            canUseHint = false;
+            hintBtn.disabled = true;
+        });
+
+        // ---- далее / финиш ----
+        nextBtn.addEventListener('click', function() {
+            if (!answered) return;
+            if (currentQuestionIndex === totalQuestions - 1) {
+                showResult();
+                return;
+            }
+            currentQuestionIndex++;
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        function updateScore() {
+            scoreDisplay.textContent = score;
+        }
+
+        // ---- результат ----
+        function showResult() {
+            gameScreen.classList.remove('active');
+            resultScreen.classList.add('show');
+
+            let emoji, title, badge, details;
+            if (score >= 30) {
+                emoji = '🏆';
+                title = 'Великий стратег!';
+                badge = '🦅 Орёл-Стратег';
+                details = 'Ты отлично знаешь лидеров и их стили! Ты — настоящий организатор и стратег.';
+            } else if (score >= 20) {
+                emoji = '🥇';
+                title = 'Мастер дипломатии!';
+                badge = '🦊 Лиса-Дипломат';
+                details = 'Ты умеешь договариваться и находить компромиссы, как великие дипломаты!';
+            } else if (score >= 10) {
+                emoji = '🥈';
+                title = 'Юный исследователь!';
+                badge = '🐬 Дельфин-Наставник';
+                details = 'Ты любознателен и готов учиться, как настоящий наставник!';
+            } else {
+                emoji = '🥉';
+                title = 'Будущий лидер!';
+                badge = '🦁 Лев-Пионер';
+                details = 'Ты только начинаешь свой путь, но уже проявляешь смелость и интерес!';
+            }
+
+            resultEmoji.textContent = emoji;
+            resultTitle.textContent = title;
+            resultScore.textContent = `${score} монеток`;
+            resultBadge.textContent = badge;
+            resultBadge.style.background = '#6c5ce7';
+            resultDetails.textContent = details + ' Поздравляем! Ты прошёл игру!';
+        }
+
+        // ---- перезапуск ----
+        restartBtn.addEventListener('click', function() {
+            trackSelection.style.display = 'block';
+            gameScreen.classList.remove('active');
+            resultScreen.classList.remove('show');
+            startBtn.disabled = true;
+            selectedTrack = null;
+            trackCards.forEach(c => c.classList.remove('selected'));
+            currentTrack = null;
+            questions = [];
+            currentQuestionIndex = 0;
+            score = 0;
+            totalQuestions = 0;
+            hintsUsed = 0;
+            canUseHint = true;
+            answered = false;
+            updateScore();
+            progressBar.style.width = '0%';
+        });
+
+        // ---- инициализация ----
+        gameScreen.classList.remove('active');
+        resultScreen.classList.remove('show');
+        startBtn.disabled = true;
+    })();
+</script>
+
+</body>
+</html>
